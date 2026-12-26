@@ -1,13 +1,67 @@
-#Cocinería Don Beto
-##Project number thirteen
-##To see the end result [Demo](https://dannlebeau.github.io/donbeto.github.io/).
+# Cocinería Don Beto _(betoweb)_
 
-##Introduction
-![image](https://github.com/dannlebeau/project13.github.io/assets/132018100/61fc2c43-4cd7-49da-98e7-d3d45dbde0a4)
+Sitio web de la Cocinería Don Beto, comida casera de Curepto, Maule.
 
-## Learn more about us
-![image](https://github.com/dannlebeau/project13.github.io/assets/132018100/626a75e8-98a2-4e08-aad3-ebb462d065a5)
+Sitio estático de una página (menú, galería, equipo y contacto) construido sobre la plantilla [Yummy](https://bootstrapmade.com/yummy-bootstrap-restaurant-website-template/) de BootstrapMade y servido con nginx en contenedor. El plan y el estado de cada paso están en [`PLAN.md`](PLAN.md); los cambios, en [`CHANGELOG.md`](CHANGELOG.md).
 
-## Statistics
+## Instalación
 
-![image](https://github.com/dannlebeau/project13.github.io/assets/132018100/5f2cd8f4-540c-48ca-b50a-f42b6bda51a5)
+### Dependencias
+
+- Docker o Podman con `compose` (para levantarlo como en producción).
+- [`uv`](https://docs.astral.sh/uv/) (opcional, solo para servirlo sin contenedor).
+
+```sh
+git clone https://github.com/TerritoryX/betoweb.git
+cd betoweb
+```
+
+No hay dependencias que instalar: las librerías del front (Bootstrap, AOS, GLightbox, Swiper, PureCounter) están versionadas en `assets/vendor/`.
+
+## Uso
+
+```sh
+# Como en producción: nginx en contenedor
+docker compose up --build
+
+# Sin contenedor, solo para revisar la interfaz
+uv run python -m http.server 8080
+```
+
+En ambos casos el sitio queda en <http://localhost:8080>.
+
+## Estructura
+
+| Carpeta | Qué hay |
+|---|---|
+| `assets/css/`, `assets/scss/` | Estilos de la plantilla (`main.css`) |
+| `assets/js/` | `main.js`: navegación, scroll, carruseles y contadores |
+| `assets/img/` | Fotos del local, platos, equipo y logos de medios de pago |
+| `assets/vendor/` | Librerías del front, versionadas |
+| `forms/` | Formularios PHP heredados de la plantilla (no se ejecutan con nginx) |
+
+## Pruebas
+
+No hay suite de pruebas: es un sitio estático. Cada PR corre en GitHub Actions:
+
+```sh
+# Lo mismo que hace el job "contenedor" de CI
+docker compose up --build --detach
+curl --fail --silent http://localhost:8080/ | grep "Don Beto"
+docker compose down
+```
+
+Además corren los checks de changelog (`.github/workflows/changelog.yaml`) y de seguridad con zizmor y gitleaks (`.github/workflows/security.yaml`).
+
+## Datos y configuración
+
+- El contenido (menú, textos, fotos) está escrito directamente en `index.html` y en `assets/img/`: no hay base de datos ni CMS.
+- El sitio no necesita variables de entorno.
+
+## Contribuir
+
+Los cambios se proponen con una rama y un PR, que revisa y mezcla un humano. Las dudas van en los issues del repo.
+
+## Licencia
+
+`UNLICENSED` © TerritoryX. La plantilla Yummy se usa bajo la [licencia de BootstrapMade](https://bootstrapmade.com/license/).

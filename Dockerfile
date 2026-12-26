@@ -1,14 +1,11 @@
-# Use the Nginx image as the base image
-FROM nginx
+# Sitio estático servido por nginx. Imagen fijada por versión para que la build sea reproducible.
+FROM nginx:1.27-alpine
 
-# Update the package lists and install vim
-RUN apt-get update && apt-get install -y vim
-
-# Copy the Nginx configuration file
+# Configuración del servidor
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-# Copy the entire project to the /usr/share/nginx/html directory in the container
+# Archivos del sitio (lo que no se sirve queda excluido en .dockerignore)
 COPY . /usr/share/nginx/html
 
-# Start Nginx when the container is started
+# La imagen base ya arranca nginx en primer plano con este mismo comando.
 CMD ["nginx", "-g", "daemon off;"]

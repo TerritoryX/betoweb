@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
   <meta charset="utf-8">
@@ -36,6 +36,158 @@
   * Author: BootstrapMade.com
   * License: https://bootstrapmade.com/license/
   ======================================================== -->
+
+  <!-- Tema Sistema / Claro / Oscuro: tokens propios sobre las superficies de la plantilla -->
+  <style>
+    :root {
+      --fondo: #ffffff;
+      --fondo-alt: #eeeeee;
+      --superficie: #ffffff;
+      --superficie-alt: #f4f4f4;
+      --texto: #212529;
+      --texto-suave: #7f7f90;
+      --borde: rgba(0, 0, 0, 0.1);
+      --nav-movil: rgba(255, 255, 255, 0.9);
+      --acento: #ce1212;
+    }
+
+    /* Oscuro por preferencia del sistema, salvo que se haya elegido claro a mano */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme=light]) {
+        --fondo: #15161a;
+        --fondo-alt: #1b1d22;
+        --superficie: #22252b;
+        --superficie-alt: #2a2e35;
+        --texto: #e9ecef;
+        --texto-suave: #a7adba;
+        --borde: rgba(255, 255, 255, 0.12);
+        --nav-movil: rgba(21, 22, 26, 0.95);
+        --acento: #ff7a7a;
+      }
+    }
+
+    /* Oscuro elegido a mano */
+    :root[data-theme=dark] {
+      --fondo: #15161a;
+      --fondo-alt: #1b1d22;
+      --superficie: #22252b;
+      --superficie-alt: #2a2e35;
+      --texto: #e9ecef;
+      --texto-suave: #a7adba;
+      --borde: rgba(255, 255, 255, 0.12);
+      --nav-movil: rgba(21, 22, 26, 0.95);
+      --acento: #ff7a7a;
+    }
+
+    /* Superficies de la plantilla, ahora en función de los tokens */
+    body,
+    #preloader,
+    .header {
+      background-color: var(--fondo);
+      color: var(--texto);
+    }
+
+    .section-bg {
+      background-color: var(--fondo-alt);
+    }
+
+    .about .call-us,
+    .why-us .icon-box,
+    .chefs .chef-member,
+    .contact .php-email-form,
+    .book-a-table .php-email-form,
+    .menu .menu-item {
+      background-color: var(--superficie);
+      color: var(--texto);
+    }
+
+    .contact .info-item,
+    #bancos-logos {
+      background-color: var(--superficie-alt);
+      color: var(--texto);
+    }
+
+    .header .logo h1 {
+      color: var(--texto);
+    }
+
+    /* El rojo de marca se mantiene en los fondos; para texto se aclara en oscuro */
+    a,
+    .section-header h2 span,
+    .header .logo h1 span,
+    .menu .menu-item .price {
+      color: var(--acento);
+    }
+
+    .section-header p,
+    .about .content p,
+    .chefs .chef-member p,
+    .menu .menu-item .menu-ingredients,
+    .footer .copyright,
+    .footer .credits {
+      color: var(--texto-suave);
+    }
+
+    .contact .php-email-form input,
+    .contact .php-email-form textarea,
+    .book-a-table .php-email-form input,
+    .book-a-table .php-email-form textarea,
+    .book-a-table .php-email-form select {
+      background-color: var(--superficie);
+      color: var(--texto);
+      border-color: var(--borde);
+    }
+
+    .contact .php-email-form ::placeholder,
+    .book-a-table .php-email-form ::placeholder {
+      color: var(--texto-suave);
+      opacity: 1;
+    }
+
+    @media (max-width: 1279px) {
+      .navbar ul {
+        background-color: var(--nav-movil);
+      }
+    }
+
+    /* Botón del selector de tema */
+    .boton-tema {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      margin-left: 12px;
+      border: 1px solid var(--borde);
+      border-radius: 50%;
+      background-color: transparent;
+      color: var(--texto);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .boton-tema:hover,
+    .boton-tema:focus-visible {
+      background-color: var(--color-primary);
+      color: #ffffff;
+    }
+  </style>
+
+  <!-- Aplica el tema guardado antes de pintar, para que no parpadee -->
+  <script>
+    (function () {
+      try {
+        var guardado = localStorage.getItem('tema');
+        if (guardado === 'light' || guardado === 'dark') {
+          document.documentElement.setAttribute('data-theme', guardado);
+        }
+      } catch (e) {
+        /* Sin localStorage (modo privado): queda el tema del sistema. */
+      }
+    })();
+  </script>
 </head>
 
 <body>
@@ -79,6 +231,11 @@
           <li><a href="#contact">Contacto</a></li>
         </ul>
       </nav><!-- .navbar -->
+
+      <button type="button" class="boton-tema" id="boton-tema" aria-live="polite">
+        <i class="bi" id="icono-tema" aria-hidden="true"></i>
+      </button>
+
       <!-- 
       <a class="btn-book-a-table" href="#book-a-table">Book a Table</a>
       <i class="mobile-nav-toggle mobile-nav-show bi bi-list"></i>
@@ -145,7 +302,7 @@
               <p>
                 Las preparaciones diarias empiezan a las 5:00 am por lo que siempre se tendra comida fresca y del dia.
               </p>
-              <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fwatch%2F%3Fv%3D467432981143841&show_text=0&width=560" width="560" height="315" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowTransparency="true" allowFullScreen="true"></iframe>
+              <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fwatch%2F%3Fv%3D467432981143841&show_text=0&width=560" width="560" height="315" style="border:none;overflow:hidden;max-width:100%" scrolling="no" frameborder="0" allowTransparency="true" allowFullScreen="true"></iframe>
               
               <div class="position-relative mt-4">
                 <!-- 
@@ -964,7 +1121,7 @@
         </div>
 
         <div class="mb-3">
-          <iframe width="1300" height="450" style="border:0" Loading="lazy" allowfullscreen src="https://www.google.com/maps/embed/v1/place?q=place_id:ChIJCQ_D_xWDZpYR0q1U2cV615M&key=AIzaSyCyVUQyEQTBjdh-KN5NFM4laZiR2pJFA-I"></iframe>
+          <iframe width="1300" height="450" style="border:0;width:100%;max-width:100%" Loading="lazy" allowfullscreen src="https://www.google.com/maps/embed/v1/place?q=place_id:ChIJCQ_D_xWDZpYR0q1U2cV615M&key=AIzaSyCyVUQyEQTBjdh-KN5NFM4laZiR2pJFA-I"></iframe>
           <!--Segunda opcion
           <iframe src="https://storage.googleapis.com/maps-solutions-9k9cwmmm4p/neighborhood-discovery/lezy/neighborhood-discovery.html"
             width="100%" height="350px"
@@ -1127,7 +1284,7 @@
 
     <div class="container">
       <div class="copyright">
-        &copy 2024; Copyright <strong><span>Cocinería Don Beto</span></strong>. Todos los derechos reservados
+        &copy; <span id="copy-year"></span> Copyright <strong><span>Cocinería Don Beto</span></strong>. Todos los derechos reservados
       </div>
       <div class="credits">
         <!-- All the links in the footer should remain intact. -->
@@ -1156,6 +1313,9 @@
 
   <!-- Template Main JS File -->
   <script src="assets/js/main.js"></script>
+
+  <!-- Tema y bloqueo del menú contextual -->
+  <script src="assets/js/tema.js"></script>
 
 </body>
 

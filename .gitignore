@@ -1,0 +1,19 @@
+# Entorno local
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Configuración local de herramientas
+.cursor/
+.gemini/
+.impeccable/
+.vscode/
+
+# Windows
+*.stackdump
+Thumbs.db
+Desktop.ini
+
+# Respaldos de scripts de instalación
+*.bak-*
