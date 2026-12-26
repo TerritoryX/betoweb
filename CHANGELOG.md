@@ -4,6 +4,12 @@ Todos los cambios relevantes de este proyecto se documentan en este archivo.
 
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.3.0] - 2026-12-26
+
+### Changed
+
+- La historia de la sección "Acerca de nosotros": el incendio que destruyó la casa hace tres años, que la cocinería nunca dejó de funcionar y que hoy se levantan los nuevos cimientos. De paso se corrigió la ortografía del texto y se quitó el marcador "el bombero XXX", que había quedado sin completar.
+
 ## [0.2.0] - 2026-12-26
 
 ### Added
@@ -35,4 +41,5 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
 
 - `nginx.conf`: `autoindex off`, para no exponer el listado de directorios.
 
+[0.3.0]: https://github.com/TerritoryX/betoweb/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/TerritoryX/betoweb/releases/tag/v0.2.0
