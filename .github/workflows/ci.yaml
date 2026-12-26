@@ -1,0 +1,42 @@
+# Construye la imagen del sitio y comprueba que nginx la sirve.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  contenedor:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Levantar el sitio
+        run: docker compose up --build --detach
+
+      - name: Comprobar que responde
+        run: |
+          for intento in $(seq 1 15); do
+            if curl --fail --silent --show-error http://localhost:8080/ > pagina.html; then
+              break
+            fi
+            echo "Intento $intento: el sitio todavía no responde."
+            sleep 2
+          done
+          grep -q "Don Beto" pagina.html
+          echo "El sitio responde y el HTML trae \"Don Beto\"."
+
+      - name: Comprobar un asset
+        run: curl --fail --silent --show-error --output /dev/null http://localhost:8080/assets/css/main.css
+
+      - name: Apagar
+        if: always()
+        run: docker compose down

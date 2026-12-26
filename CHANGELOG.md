@@ -1,0 +1,38 @@
+# Changelog
+
+Todos los cambios relevantes de este proyecto se documentan en este archivo.
+
+El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
+
+## [0.2.0] - 2026-12-26
+
+### Added
+
+- Selector de tema Sistema / Claro / Oscuro, guardado en `localStorage` y aplicado en `<html data-theme>`.
+- Bloqueo del menú contextual fuera de enlaces y campos de texto.
+- Archivos base del repo: `README.md`, `CHANGELOG.md`, `PLAN.md`, `AGENTS.md`, `CLAUDE.md` y `.gitignore`.
+- `.github/`: checks de changelog, seguridad (zizmor y gitleaks), etiqueta y Dependabot para las Actions.
+- Job de CI que construye la imagen y comprueba que nginx sirve el sitio y sus assets.
+- `.dockerignore`, para que la imagen no incluya el repositorio ni la documentación.
+
+### Changed
+
+- `Dockerfile`: imagen base fijada en `nginx:1.27-alpine`.
+- `docker-compose.yml`: el sitio se publica en el puerto 8080 y la imagen local se llama `betoweb:local`.
+
+### Fixed
+
+- El idioma del documento, que decía `lang="en"` en una página en español.
+- La entidad rota `&copy 2024;` del pie, que ahora muestra el año en curso.
+- Los iframes del video de Facebook y del mapa, con ancho fijo de 560 y 1300 píxeles, que desbordaban la página en pantallas angostas.
+
+### Removed
+
+- Instalación de vim en la imagen, que no corresponde a una imagen de producción.
+- Volumen `./app:/app` del compose, que apuntaba a una carpeta inexistente, y la clave `version:`, obsoleta en Compose v2.
+
+### Security
+
+- `nginx.conf`: `autoindex off`, para no exponer el listado de directorios.
+
+[0.2.0]: https://github.com/TerritoryX/betoweb/releases/tag/v0.2.0
