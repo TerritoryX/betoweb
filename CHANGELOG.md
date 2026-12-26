@@ -4,6 +4,25 @@ Todos los cambios relevantes de este proyecto se documentan en este archivo.
 
 El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.5.0] - 2026-12-26
+
+### Added
+
+- Sección "Dónde queda" con un mapa de la comuna de Curepto dibujado a partir de datos de OpenStreetMap: contorno comunal, costa del Pacífico, río Mataquito, esteros y quebradas, cerros de la cordillera de la costa, localidades rurales y el punto de la cocinería, más un recuadro que ubica la comuna dentro de la Región del Maule. Responde a la pregunta que más se repite, "¿dónde queda Curepto?", sin depender de un mapa de terceros ni de una clave de API.
+- `herramientas/genera-mapa-curepto.py`: el generador del mapa, que baja los datos de Overpass y escribe el SVG. El mapa no se edita a mano.
+- Entrada "Dónde queda" en el menú de navegación.
+- Enlace de "Cómo llegar", que abre la ruta hacia Lisandro Gajardo 35 en Google Maps.
+- El crédito del pie vuelve a ser un enlace, ahora a una dirección que existe.
+
+### Changed
+
+- "Menu" pasa a "Menú" en el menú de navegación.
+- La atribución de OpenStreetMap va bajo el mapa, en el HTML, y no dentro del dibujo: dentro del SVG se ocultaba en pantallas chicas, y la licencia ODbL pide que esté visible.
+
+### Fixed
+
+- El dominio `donbeto.cl` venció y lo registró otra empresa, así que el sitio no puede apuntar ahí. El dominio documentado sigue siendo `cocineriadonbeto.cl`.
+
 ## [0.4.0] - 2026-12-26
 
 ### Added
@@ -86,6 +105,7 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
 
 - `nginx.conf`: `autoindex off`, para no exponer el listado de directorios.
 
+[0.5.0]: https://github.com/TerritoryX/betoweb/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/TerritoryX/betoweb/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/TerritoryX/betoweb/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/TerritoryX/betoweb/releases/tag/v0.2.0

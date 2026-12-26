@@ -39,6 +39,7 @@ En ambos casos el sitio queda en <http://localhost:8080>.
 | `assets/img/` | Fotos del local, platos, equipo y logos de medios de pago |
 | `assets/vendor/` | Librerías del front, versionadas |
 | `robots.txt`, `sitemap.xml` | Qué puede indexar un buscador y dónde está la página |
+| `herramientas/` | El generador del mapa de la comuna; no se despliega |
 
 ## Pruebas
 
@@ -57,7 +58,14 @@ Además corren los checks de changelog (`.github/workflows/changelog.yaml`) y de
 
 - El contenido (menú, textos, fotos) está escrito directamente en `index.html` y en `assets/img/`: no hay base de datos ni CMS.
 - El sitio no necesita variables de entorno.
-- **Dominio:** se asume `cocineriadonbeto.cl`. Si cambia, hay que corregirlo en los tres lugares a la vez: el `<head>` de `index.html` (`canonical`, Open Graph, Twitter y el bloque JSON-LD), `robots.txt` y `sitemap.xml`.
+- **Dominio:** `cocineriadonbeto.cl`. Si cambia, hay que corregirlo en los tres lugares a la vez: el `<head>` de `index.html` (`canonical`, Open Graph, Twitter y el bloque JSON-LD), `robots.txt` y `sitemap.xml`. El dominio antiguo, `donbeto.cl`, venció y lo tiene otra empresa desde entonces.
+- **El mapa de la sección "Dónde queda" no se edita a mano.** Lo dibuja `herramientas/genera-mapa-curepto.py` con datos de OpenStreetMap y el SVG se pega en `index.html`:
+
+  ```sh
+  uv run python herramientas/genera-mapa-curepto.py mapa.svg --cache .cache-overpass
+  ```
+
+  Los datos son ODbL: la atribución bajo el mapa no se saca.
 - **Datos de contacto:** la dirección, el teléfono, el correo y el horario están en la sección de contacto, en el pie y en el JSON-LD del `<head>`. Deben decir exactamente lo mismo en los tres sitios y en la ficha de Google: si no calzan, Google desconfía de todos.
 
 ## Contribuir

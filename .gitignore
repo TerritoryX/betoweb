@@ -17,3 +17,6 @@ Desktop.ini
 
 # Respaldos de scripts de instalación
 *.bak-*
+
+# Copia local de las respuestas de Overpass al rehacer el mapa
+.cache-overpass/
