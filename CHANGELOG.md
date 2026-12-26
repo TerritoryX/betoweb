@@ -13,6 +13,7 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
 - `robots.txt` y `sitemap.xml`.
 - Pedido por WhatsApp: botón en el titular, botón flotante siempre visible, llamada a la acción al final del menú y accesos en contacto y en el pie.
 - Teléfono y correo clickeables (`tel:` y `mailto:`), y la dirección enlazada a Google Maps.
+- El formulario de contacto arma el mensaje con lo que se escribió y lo abre en WhatsApp, listo para enviar.
 
 ### Changed
 
@@ -27,6 +28,7 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
 
 ### Fixed
 
+- El formulario de contacto enviaba a `forms/contact.php`, que nginx no ejecuta: el mensaje no llegaba a ninguna parte y el botón decía "Mensaje Enviado" antes de enviar nada.
 - El contador decía "365 días abiertos", que contradecía el propio horario (domingo cerrado); ahora muestra los años cocinando desde 1990.
 - Faltas de ortografía en la sección de historia ("Mi principios", "se tendra comida fresca y del dia") y en la de cocineros ("esta encargado").
 - Enlaces que no llevaban a ninguna parte: los de Instagram y LinkedIn del pie (apuntaban a `#`) y el del autor (apuntaba a una cadena vacía, lo que recargaba la página).
@@ -36,6 +38,8 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
 ### Removed
 
 - Secciones de relleno de la plantilla que se publicaban tal cual: testimonios atribuidos a personas inventadas, eventos descritos en latín y el formulario de reservas, que nginx no puede ejecutar porque es PHP.
+- `forms/`: los dos scripts PHP de la plantilla, que ya no usa nada.
+- `sample-inner-page.html`: página de ejemplo de la plantilla, en inglés y en latín, que no estaba enlazada desde ninguna parte pero un buscador podía indexar.
 
 ### Security
 

@@ -4,7 +4,4 @@
 User-agent: *
 Allow: /
 
-# Los formularios de la plantilla no aportan nada en el buscador
-Disallow: /forms/
-
 Sitemap: https://cocineriadonbeto.cl/sitemap.xml

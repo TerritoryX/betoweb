@@ -38,7 +38,6 @@ En ambos casos el sitio queda en <http://localhost:8080>.
 | `assets/js/` | `main.js`: navegación, scroll, carruseles y contadores |
 | `assets/img/` | Fotos del local, platos, equipo y logos de medios de pago |
 | `assets/vendor/` | Librerías del front, versionadas |
-| `forms/` | Formularios PHP heredados de la plantilla (no se ejecutan con nginx) |
 | `robots.txt`, `sitemap.xml` | Qué puede indexar un buscador y dónde está la página |
 
 ## Pruebas

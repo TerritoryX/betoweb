@@ -62,6 +62,32 @@
   }
 
   /**
+   * El formulario de contacto no tiene servidor detrás: arma el mensaje con lo
+   * que se escribió y lo abre en WhatsApp, listo para enviar.
+   */
+  var TELEFONO = '56982556554';
+  var formulario = document.getElementById('form-contacto');
+  if (formulario) {
+    formulario.addEventListener('submit', function (evento) {
+      evento.preventDefault();
+      var dato = function (id) {
+        var campo = document.getElementById(id);
+        return campo ? campo.value.trim() : '';
+      };
+      var texto = [
+        'Hola Don Beto, les escribo desde la página.',
+        '',
+        'Nombre: ' + dato('name'),
+        'Teléfono: ' + dato('telefono'),
+        'Asunto: ' + dato('subject'),
+        '',
+        dato('message')
+      ].join('\n');
+      window.open('https://wa.me/' + TELEFONO + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+    });
+  }
+
+  /**
    * Bloquea el clic derecho, salvo donde el usuario lo necesita de verdad.
    * Es disuasión, no seguridad: nada sensible depende de esto.
    */

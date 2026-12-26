@@ -48,8 +48,9 @@ Conviene tener claro cómo se gana esa búsqueda, porque no todo depende de la w
 - `robots.txt` y `sitemap.xml`.
 - Un solo `<h1>`, en el titular y con la palabra clave ("Comida casera en Curepto").
 - Pedido por WhatsApp en el titular, flotante, al cierre del menú, en contacto y en el pie.
-- Fuera el relleno de la plantilla: menú en latín con precios en dólares, testimonios inventados, eventos en inglés y el formulario PHP que nginx no ejecuta.
-- **Demostrado:** por CDP sobre el sitio servido en local — un solo `h1`, sin `id` duplicados, 0 imágenes sin `alt`, 0 iframes sin `title`, 5 enlaces a WhatsApp, 0 rastros de texto de plantilla, JSON-LD que parsea como `Restaurant`, y el botón flotante sin solaparse con el de volver arriba. Capturas en tema claro y oscuro de toda la página.
+- Fuera el relleno de la plantilla: menú en latín con precios en dólares, testimonios inventados, eventos en inglés, los scripts PHP que nginx no ejecuta y `sample-inner-page.html`.
+- El formulario de contacto arma el mensaje y lo abre en WhatsApp, en vez de enviarlo a un PHP que no corre.
+- **Demostrado:** por CDP sobre el sitio servido en local — un solo `h1`, sin `id` duplicados, 0 imágenes sin `alt`, 0 iframes sin `title`, 5 enlaces a WhatsApp, 0 rastros de texto de plantilla, JSON-LD que parsea como `Restaurant`, el botón flotante sin solaparse con el de volver arriba, el formulario armando bien la URL de WhatsApp sin recargar la página, y 0 desbordes horizontales a 1280, 768 y 390 px. Capturas en tema claro y oscuro de toda la página.
 
 ## 4. Cómo verificar
 
@@ -75,10 +76,9 @@ Abrir el sitio con `file://` no sirve: se rompen las rutas de `assets/vendor/`.
 4. **Pasar el menú real con precios en pesos.** Hoy el menú muestra tres preparaciones reales sin precio, porque no consta cuáles son los platos ni cuánto valen. Con la lista se arma el menú completo y se agrega `hasMenu` detallado al JSON-LD, que es lo que permite que Google muestre los platos.
 5. **Revocar y rotar la clave de API de Google Maps.** Ya no está en el HTML, pero sigue en el historial del repositorio, que es público. Borrarla del código no basta.
 6. **Menú de navegación en móvil:** el botón `mobile-nav-toggle` está comentado en el header, así que bajo 1280 px no hay navegación. La mayoría de las visitas de un restaurante llegan desde el teléfono.
-7. **Formulario de contacto:** `forms/contact.php` no se ejecuta, porque nginx no corre PHP. O se saca el formulario y se deja WhatsApp, o se reemplaza por un servicio de formularios estático.
-8. **Más fotos en la galería:** hay 18 fotos en `assets/img/cocineria/` y solo se usan 7.
-9. **Enlaces a las redes reales** (Facebook, Instagram): hoy no hay ninguno. Cuando existan, van en el pie y en `sameAs` del JSON-LD, que es como Google confirma que es el mismo negocio.
-10. **`sample-inner-page.html`**, que quedó de la plantilla y no se usa.
+7. **Más fotos en la galería:** hay 18 fotos en `assets/img/cocineria/` y solo se usan 7.
+8. **Enlaces a las redes reales** (Facebook, Instagram): hoy no hay ninguno. Cuando existan, van en el pie y en `sameAs` del JSON-LD, que es como Google confirma que es el mismo negocio.
+
 
 ## 7. Notas
 
