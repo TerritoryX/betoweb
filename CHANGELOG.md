@@ -6,6 +6,10 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) 
 
 ## [0.3.0] - 2026-12-26
 
+### Fixed
+
+- La build de la imagen, que fallaba porque `.dockerignore` dejaba fuera `nginx.conf` y el `Dockerfile` lo copiaba: ahora la configuración viaja con el sitio y se mueve a `conf.d` dentro de la imagen.
+
 ### Changed
 
 - La historia de la sección "Acerca de nosotros": el incendio que destruyó la casa hace tres años, que la cocinería nunca dejó de funcionar y que hoy se levantan los nuevos cimientos. De paso se corrigió la ortografía del texto y se quitó el marcador "el bombero XXX", que había quedado sin completar.
