@@ -1,17 +1,9 @@
-version: "3"
-
 services:
   don-beto-web:
     build:
       context: .
       dockerfile: Dockerfile
+    image: betoweb:local
     ports:
-      - "80:80"
-    volumes:
-      - ./app:/app
-    networks:
-      - mynetwork
-
-networks:
-  mynetwork:
-    driver: bridge
+      - "8080:80"
+    restart: unless-stopped
