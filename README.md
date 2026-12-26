@@ -38,7 +38,7 @@ En ambos casos el sitio queda en <http://localhost:8080>.
 | `assets/js/` | `main.js`: navegación, scroll, carruseles y contadores |
 | `assets/img/` | Fotos del local, platos, equipo y logos de medios de pago |
 | `assets/vendor/` | Librerías del front, versionadas |
-| `forms/` | Formularios PHP heredados de la plantilla (no se ejecutan con nginx) |
+| `robots.txt`, `sitemap.xml` | Qué puede indexar un buscador y dónde está la página |
 
 ## Pruebas
 
@@ -57,6 +57,8 @@ Además corren los checks de changelog (`.github/workflows/changelog.yaml`) y de
 
 - El contenido (menú, textos, fotos) está escrito directamente en `index.html` y en `assets/img/`: no hay base de datos ni CMS.
 - El sitio no necesita variables de entorno.
+- **Dominio:** se asume `cocineriadonbeto.cl`. Si cambia, hay que corregirlo en los tres lugares a la vez: el `<head>` de `index.html` (`canonical`, Open Graph, Twitter y el bloque JSON-LD), `robots.txt` y `sitemap.xml`.
+- **Datos de contacto:** la dirección, el teléfono, el correo y el horario están en la sección de contacto, en el pie y en el JSON-LD del `<head>`. Deben decir exactamente lo mismo en los tres sitios y en la ficha de Google: si no calzan, Google desconfía de todos.
 
 ## Contribuir
 

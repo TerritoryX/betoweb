@@ -1,0 +1,7 @@
+# Cocinería Don Beto — https://cocineriadonbeto.cl/
+# Si cambia el dominio, hay que corregir la línea Sitemap.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://cocineriadonbeto.cl/sitemap.xml

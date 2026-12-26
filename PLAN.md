@@ -1,54 +1,87 @@
 # PLAN — betoweb (sitio de la Cocinería Don Beto)
 
-> Estado: **en curso 2026-12-26**. Hecho: pasos 1 a 3, verificados en Chrome con el sitio servido en local. Siguiente paso: el paso 4 (PR) y decidir los pendientes de la sección 5.
+> Estado: **en curso 2026-12-26**. Hecho: pasos 1 a 5. Siguiente: lo de la sección 6, que necesita decisiones o datos del dueño del negocio.
 
 ## 1. Objetivo
 
-Dejar `TerritoryX/betoweb` como el repo vivo del sitio de la Cocinería Don Beto (Curepto, Maule): sitio estático servido por nginx en contenedor, con los archivos base del estándar y las convenciones de webs aplicadas.
+Que la Cocinería Don Beto (Lisandro Gajardo 35, Curepto, Maule) aparezca primero cuando alguien busca "restaurante en Curepto", "comida casera en Curepto" o "cocinería Curepto", y que quien llegue al sitio pueda pedir sin fricción.
+
+Conviene tener claro cómo se gana esa búsqueda, porque no todo depende de la web:
+
+1. **La ficha de Google Business Profile** decide el bloque del mapa, que es lo que sale más arriba en una búsqueda local. Sin ficha no se compite por ese espacio, por buena que sea la web.
+2. **Las reseñas** de clientes reales en esa ficha ordenan quién va primero dentro del mapa.
+3. **La web** sostiene los resultados de abajo y le confirma a Google los datos del negocio. Es lo único que se hace desde este repo.
 
 ## 2. Decisiones
 
 - **Stack:** sitio estático HTML/CSS/JS sobre la plantilla Yummy de BootstrapMade, servido con nginx en contenedor. No se agrega framework ni build.
 - **Versión del código:** se trabaja sobre el `index.html` de este repo. No se porta nada desde `dannlebeau/donbeto.github.io`.
 - **Verificación local:** este equipo no tiene Docker, Podman ni WSL, así que la imagen se construye y se prueba en CI (GitHub Actions, Linux). La revisión visual se hace con un servidor estático local (`uv run python -m http.server`).
-- **Fuera de alcance:** cambiar textos, fotos, menú, precios o secciones del sitio (testimonios, eventos, reserva de mesa). Eso se decide aparte.
+- **Dominio:** se asume `cocineriadonbeto.cl`. Aparece en tres lugares que hay que cambiar juntos: el `<head>` de `index.html` (canonical, Open Graph, Twitter y el JSON-LD), `robots.txt` y `sitemap.xml`.
+- **Nada inventado:** no se escriben platos, precios ni reseñas que no consten. El relleno de la plantilla se saca; lo que lo reemplaza sale de las fotos del propio local o de datos que ya estaban en el sitio.
 
-## 3. Pasos
+## 3. Pasos hechos
 
 ### Paso 1 — Contenedor utilizable
 
-- `Dockerfile`: fijar la imagen base de nginx por versión y sacar la instalación de vim.
-- `docker-compose.yml`: quitar el volumen `./app:/app` (carpeta que no existe), quitar `version:` (obsoleto) y publicar en `8080:80`.
-- **Cómo lo demuestro:** job de CI que hace `docker compose up --build -d` y un `curl` al sitio → responde 200 y el HTML trae "Don Beto".
+- `Dockerfile` con la imagen base fijada, `docker-compose.yml` publicando en `8080:80`.
+- **Demostrado:** job de CI que hace `docker compose up --build -d` y un `curl` → 200 y el HTML trae "Don Beto".
 
 ### Paso 2 — Archivos base del repo
 
-- `README.md` (Standard Readme en español), `CHANGELOG.md`, `.gitignore`, `AGENTS.md`, `CLAUDE.md` y `.github/` (changelog, seguridad, etiqueta, Dependabot) desde `dotfiles/templates/`.
-- **Cómo lo demuestro:** los checks del PR pasan en verde (changelog, zizmor, gitleaks) y el README no tiene enlaces rotos.
+- `README.md`, `CHANGELOG.md`, `.gitignore`, `AGENTS.md`, `CLAUDE.md` y `.github/` desde `dotfiles/templates/`.
+- **Demostrado:** los checks del PR en verde.
 
 ### Paso 3 — Convenciones de webs
 
-- Selector de tema Sistema / Claro / Oscuro (`localStorage` + `<html data-theme>`, script en `<head>` antes de pintar) y bloqueo del menú contextual salvo en enlaces y campos de texto.
-- **Cómo lo demuestro:** servir el sitio en local, abrirlo en Chrome, rotar los tres temas, recargar y ver que persiste; clic derecho bloqueado fuera de los campos de texto.
+- Selector de tema Sistema / Claro / Oscuro y bloqueo del menú contextual.
+- **Demostrado:** por CDP, el ciclo `system → light → dark → system` con `localStorage` y `aria-label` correctos, y el clic derecho bloqueado fuera de enlaces y campos.
 
-### Paso 4 — Cierre
+### Paso 4 — La historia del incendio
 
-- `CHANGELOG.md` con versión y fecha, commit por paso, push y PR con `gh pr create --repo TerritoryX/betoweb`.
-- **Cómo lo demuestro:** PR abierto con la verificación de cada paso en la descripción. El merge lo hace un humano.
+- **Demostrado:** la sección "Acerca de nosotros" capturada en Chrome.
 
-## 4. Estado
+### Paso 5 — SEO local y conversión
 
-- [x] Paso 1 — Contenedor utilizable (la build se comprueba en CI, no en este equipo)
+- `<head>` con título, descripción, `canonical`, Open Graph, Twitter y metadatos de lugar.
+- Datos estructurados `schema.org/Restaurant` con dirección, coordenadas, horario y teléfono.
+- `robots.txt` y `sitemap.xml`.
+- Un solo `<h1>`, en el titular y con la palabra clave ("Comida casera en Curepto").
+- Pedido por WhatsApp en el titular, flotante, al cierre del menú, en contacto y en el pie.
+- Fuera el relleno de la plantilla: menú en latín con precios en dólares, testimonios inventados, eventos en inglés, los scripts PHP que nginx no ejecuta y `sample-inner-page.html`.
+- El formulario de contacto arma el mensaje y lo abre en WhatsApp, en vez de enviarlo a un PHP que no corre.
+- **Demostrado:** por CDP sobre el sitio servido en local — un solo `h1`, sin `id` duplicados, 0 imágenes sin `alt`, 0 iframes sin `title`, 5 enlaces a WhatsApp, 0 rastros de texto de plantilla, JSON-LD que parsea como `Restaurant`, el botón flotante sin solaparse con el de volver arriba, el formulario armando bien la URL de WhatsApp sin recargar la página, y 0 desbordes horizontales a 1280, 768 y 390 px. Capturas en tema claro y oscuro de toda la página.
+
+## 4. Cómo verificar
+
+```sh
+uv run python -m http.server 8080   # y abrir http://localhost:8080
+```
+
+Abrir el sitio con `file://` no sirve: se rompen las rutas de `assets/vendor/`.
+
+## 5. Estado
+
+- [x] Paso 1 — Contenedor utilizable
 - [x] Paso 2 — Archivos base del repo
 - [x] Paso 3 — Convenciones de webs
-- [ ] Paso 4 — Cierre
+- [x] Paso 4 — La historia del incendio
+- [x] Paso 5 — SEO local y conversión
 
-## 5. Notas / fallos
+## 6. Lo que falta, en orden de impacto en las ventas
 
-- 2026-12-26: no hay Docker, Podman ni WSL en este equipo (`wsl.exe` existe pero el subsistema no está instalado). Siguiendo las reglas, no se instala nada: la prueba del contenedor queda en CI.
-- Pendientes de decisión del usuario, fuera de esta rama: qué hacer con las secciones de plantilla (testimonios y eventos con contenido de relleno), con el formulario de reserva y contacto en PHP (nginx sin php-fpm no los ejecuta) y con `sample-inner-page.html`.
-- 2026-12-26: hallazgos que quedan abiertos, en orden de importancia:
-  1. **Clave de API de Google Maps a la vista** en `index.html` (repo público desde 2023). Está restringida por sitio: desde `localhost` el mapa responde "This IP, site or mobile application is not authorized to use this API key". Hay que revisar las restricciones en la consola de Google Cloud y rotarla si corresponde; el check de gitleaks la marcará en el PR.
-  2. **No hay menú en móvil:** el botón `mobile-nav-toggle` está comentado en el header, así que bajo 1280 px la navegación queda fuera de pantalla.
-  3. **Formularios en PHP** (`forms/contact.php`, `forms/book-a-table.php`): nginx no ejecuta PHP, así que el formulario de contacto y el de reserva no envían nada.
-  4. **Contenido de relleno de la plantilla:** testimonios y eventos con texto en latín, "Starters/Dinner" en el menú, precios en dólares, `sample-inner-page.html` y el botón del formulario rotulado "Mensaje Enviado".
+1. **Crear la ficha de Google Business Profile** (en `business.google.com`), con la categoría "Cocinería" o "Restaurante de comida casera", la dirección exacta, el horario, el teléfono y fotos reales. Google envía una postal con un código al local para verificarla; hasta que se verifique, la ficha no aparece. **Es el paso que más mueve la aguja y no se puede hacer desde este repo.**
+2. **Pedir reseñas a los clientes de siempre.** Dentro del mapa, el orden lo deciden en buena parte la cantidad y la frescura de las reseñas. No se inventan ni se compran: se le pide a quien ya viene.
+3. **Comprar el dominio** (NIC Chile, ~$10.000 al año) y publicar el sitio ahí. Mientras viva en un subdirectorio de `github.io`, Google lo trata como una página dentro del sitio de otro y el techo es bajo. Al hacerlo, cambiar el dominio en los tres lugares de la sección 2.
+4. **Pasar el menú real con precios en pesos.** Hoy el menú muestra tres preparaciones reales sin precio, porque no consta cuáles son los platos ni cuánto valen. Con la lista se arma el menú completo y se agrega `hasMenu` detallado al JSON-LD, que es lo que permite que Google muestre los platos.
+5. **Revocar y rotar la clave de API de Google Maps.** Ya no está en el HTML, pero sigue en el historial del repositorio, que es público. Borrarla del código no basta.
+6. **Menú de navegación en móvil:** el botón `mobile-nav-toggle` está comentado en el header, así que bajo 1280 px no hay navegación. La mayoría de las visitas de un restaurante llegan desde el teléfono.
+7. **Más fotos en la galería:** hay 18 fotos en `assets/img/cocineria/` y solo se usan 7.
+8. **Enlaces a las redes reales** (Facebook, Instagram): hoy no hay ninguno. Cuando existan, van en el pie y en `sameAs` del JSON-LD, que es como Google confirma que es el mismo negocio.
+
+
+## 7. Notas
+
+- 2026-12-26: no hay Docker, Podman ni WSL en este equipo. Siguiendo las reglas, no se instala nada: la prueba del contenedor queda en CI.
+- 2026-12-26: las coordenadas del JSON-LD (`-35.0980, -72.0187`) son del tramo de la calle Lisandro Gajardo según OpenStreetMap, no del número 35. Conviene afinarlas con las de la ficha de Google cuando exista.
+- 2026-12-26: `assets/img/cocineria/foto_18.jpeg` es idéntica a `foto_16.jpeg`.
